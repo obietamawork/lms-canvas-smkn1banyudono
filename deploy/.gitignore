@@ -3,3 +3,6 @@ backup/
 # Student roster and passwords: personal data, never in git (see README).
 data/*
 !data/akun.contoh.csv
+# The root .gitignore ignores docker-compose.local.* (meant for developer
+# overrides); this one is part of the stack (see gen-env.sh local).
+!docker-compose.local.yml

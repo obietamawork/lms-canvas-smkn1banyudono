@@ -1,0 +1,17 @@
+# Plain http on this machine. The site is opened at http://CANVAS_DOMAIN
+# (for example http://canvas.localhost:3000), not at http://localhost:3000:
+# the rce-api container calls Canvas back by that same name.
+services:
+  web:
+    ports:
+      # Localhost only: this mode is plain http, so it must not be reachable
+      # from other machines on the network.
+      - "127.0.0.1:${CANVAS_PUBLISH_PORT:?set CANVAS_PUBLISH_PORT in deploy/.env}:${CANVAS_LISTEN_PORT:-80}"
+    networks:
+      default:
+        aliases:
+          - ${CANVAS_HOST:?set CANVAS_HOST in deploy/.env}
+
+  rce-api:
+    environment:
+      HTTP_PROTOCOL_OVERRIDE: http
