@@ -5,4 +5,6 @@ production:
   # This site's own address. With Instructure's (the upstream default) every
   # page embeds a hidden frame from canvas.instructure.com, which never loads
   # on a laptop and leaks each page view to Instructure on a server.
-  lti_iss: <%= "#{ENV.fetch("CANVAS_SSL", "true") == "false" ? "http" : "https"}://#{ENV.fetch("CANVAS_DOMAIN")}".to_json %>
+  # db:generate_security_key also reads this file as plain YAML, without ERB,
+  # so no ERB tag may contain ": " or " #".
+  lti_iss: <%= "http#{"s" unless ENV["CANVAS_SSL"] == "false"}://#{ENV.fetch("CANVAS_DOMAIN")}".to_json %>
