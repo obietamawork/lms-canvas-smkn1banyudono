@@ -5,6 +5,7 @@ A production Docker deployment of Canvas LMS, localised for an Indonesian vocati
 This is a deployment and localisation of [Canvas LMS](https://github.com/instructure/canvas-lms) by Instructure, not a new LMS. The code is Canvas at upstream commit [`1c9f0bb801`](https://github.com/instructure/canvas-lms/commit/1c9f0bb8013ed69c4f2efe11fd483025469b7e6c) (30 April 2026) plus the changes listed below. The upstream history is not included in this repository. Canvas's original README is kept as [README.canvas.md](README.canvas.md).
 
 **My role:** built for a client. I did the deployment and localisation alone, from the Docker stack to the terminology, the guides and the verification scripts.
+
 **Status:** prepared for deployment.
 
 ## Highlights
@@ -104,6 +105,7 @@ Canvas LMS is Copyright (C) 2011 Instructure, Inc. and is licensed under the GNU
 
 ## Author
 
-Obietama Ilham Rafsanjani
-GitHub: [obietamawork](https://github.com/obietamawork)
-LinkedIn: [Obietama Ilham Rafsanjani](https://www.linkedin.com/in/obietama-ilham-rafsanjani-53bba31b8)
+**Obietama Ilham Rafsanjani**
+
+- GitHub: https://github.com/obietamawork
+- LinkedIn: https://www.linkedin.com/in/obietama-ilham-rafsanjani-53bba31b8
