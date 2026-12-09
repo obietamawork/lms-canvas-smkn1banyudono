@@ -1,0 +1,14 @@
+production:
+  workers:
+  - queue: canvas_queue
+    workers: <%= ENV.fetch("CANVAS_JOB_WORKERS", "2").to_i %>
+  # Recycle each worker after 200 jobs so memory growth cannot accumulate.
+  # Do NOT use worker_max_memory_usage here: inst-jobs applies it as a hard
+  # RLIMIT_DATA, and a forked worker already holds the parent's ~760 MB heap,
+  # so any limit near 1 GB makes every worker die at start-up
+  # ("[FATAL] failed to allocate memory", restarted in a loop).
+  worker_max_job_count: 200
+
+default:
+  workers:
+  - queue: canvas_queue

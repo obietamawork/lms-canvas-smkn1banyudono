@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan &amp; Kamus Istilah | LMS SMK Negeri 1 Banyudono</title>
+<style>
+  :root {
+    --ink: #14263D;
+    --navy: #1F4E79;
+    --link: #1B5E9E;
+    --text: #1F2A37;
+    --muted: #5b6b7d;
+    --line: #e3e8ef;
+    --paper: #f5f7fa;
+    --mark: #fff3c4;
+    --head: Georgia, Cambria, "Times New Roman", serif;
+    --body: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 400 16px/1.55 var(--body); }
+  a { color: var(--link); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #9CC9F5; outline-offset: 2px; }
+
+  .top { background: var(--ink); color: #fff; }
+  .top__inner { max-width: 1120px; margin: 0 auto; padding: 20px 24px 32px; }
+  .top__school { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #cfe3f7; }
+  .top__school a { color: #fff; }
+  h1 { font: 700 clamp(30px, 5vw, 44px)/1.1 var(--head); margin: 28px 0 10px; letter-spacing: -0.01em; }
+  .top__lead { max-width: 62ch; margin: 0 0 22px; color: #dbe7f3; font-size: 17px; }
+  .search { position: relative; max-width: 640px; }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .search input {
+    width: 100%; padding: 15px 16px 15px 48px; border: 0; border-radius: 8px;
+    font: 400 17px/1.3 var(--body); color: var(--text); background: #fff;
+  }
+  .search__hint { margin: 10px 0 0; font-size: 14px; color: #b9cde1; }
+
+  .layout { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+  .toc { position: sticky; top: 16px; align-self: start; font-size: 15px; }
+  .toc p { margin: 0 0 8px; font-weight: 700; }
+  .toc ul { list-style: none; margin: 0 0 18px; padding: 0; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: 4px 0 4px 12px; border-left: 2px solid var(--line); color: var(--text); text-decoration: none; }
+  .toc a:hover { border-left-color: var(--navy); color: var(--navy); }
+  .toc ul ul a { padding-left: 24px; font-size: 14px; color: var(--muted); }
+
+  main { min-width: 0; }
+  section { margin: 0 0 56px; }
+  h2 { font: 700 28px/1.2 var(--head); margin: 0 0 8px; color: var(--ink); }
+  .section-lead { margin: 0 0 24px; color: var(--muted); max-width: 70ch; }
+  h3 { font: 700 19px/1.3 var(--body); margin: 36px 0 4px; color: var(--navy); }
+
+  /* Mulai di sini */
+  .roles { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 20px; background: #e6ecf3; border-radius: 8px; }
+  .roles button { border: 0; background: transparent; padding: 8px 18px; border-radius: 6px; font: 600 15px/1 var(--body); color: var(--text); cursor: pointer; }
+  .roles button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(20, 38, 61, 0.15); }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; max-width: 72ch; }
+  .steps li { counter-increment: step; position: relative; padding: 0 0 18px 48px; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--navy); color: #fff; font: 700 15px/32px var(--body); text-align: center;
+  }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: #c9d4e0; }
+  .steps strong { color: var(--ink); }
+
+  /* Ikon */
+  .icons { width: 100%; max-width: 760px; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .icons td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .icons tr:first-child td { border-top: 0; }
+  .icons td:first-child { width: 64px; text-align: center; }
+  .icons .name { font-weight: 600; white-space: nowrap; }
+  .demo-help { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid #8fa3b8; border-radius: 50%; color: var(--navy); font: 700 12px/1 var(--body); background: #fff; }
+
+  /* Kamus */
+  .count { margin: 0 0 8px; color: var(--muted); }
+  .entries { margin: 0; border-top: 1px solid var(--line); }
+  .entry { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); }
+  .entry:target, .entry.is-target { animation: mark 2.4s ease-out; }
+  @keyframes mark { from { background: var(--mark); } to { background: transparent; } }
+  .entry dt { font: 700 21px/1.25 var(--head); color: var(--ink); }
+  .entry dt a { color: inherit; text-decoration: none; }
+  .entry dt a:hover { text-decoration: underline; }
+  .entry .was { display: block; margin-top: 2px; font: 400 14px/1.4 var(--body); color: var(--muted); }
+  .entry dd { margin: 6px 0 0; max-width: 70ch; }
+  .entry dd.more { color: #3b4a5c; }
+  .empty { padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 8px; max-width: 70ch; }
+
+  /* Istilah yang diganti */
+  .renamed { width: 100%; max-width: 760px; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+  .renamed th, .renamed td { padding: 10px 16px; border-top: 1px solid var(--line); text-align: left; }
+  .renamed th { background: #eef2f7; font-size: 14px; }
+  .renamed td:first-child { color: var(--muted); text-decoration: line-through; text-decoration-color: #a9b6c4; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  .searching .hide-when-searching { display: none; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    .toc { position: static; }
+    .toc ul ul { display: none; }
+    .top__inner { padding-bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry:target, .entry.is-target { animation: none; background: var(--mark); }
+  }
+  @media print {
+    .top, .toc, .roles, .search__hint { display: none; }
+    .layout { display: block; padding: 0; }
+    [hidden].steps { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__inner">
+    <div class="top__school">
+      <span>LMS SMK Negeri 1 Banyudono</span>
+      <a href="/">Kembali ke LMS</a>
+    </div>
+    <h1>Panduan &amp; Kamus Istilah</h1>
+    <p class="top__lead">Arti kata-kata yang muncul di LMS, dan langkah dasar untuk guru, siswa, dan admin. Di dalam LMS, ikon <span class="demo-help" aria-hidden="true">?</span> kecil di samping sebuah istilah menampilkan artinya.</p>
+    <div class="search" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <label for="cari" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cari istilah</label>
+      <input id="cari" type="search" autocomplete="off" placeholder="Cari istilah, mis. ID SIS, modul, rubrik">
+    </div>
+    <p class="search__hint">Boleh mencari dengan nama lama atau nama bahasa Inggris, mis. &ldquo;Kursus&rdquo; atau &ldquo;Gradebook&rdquo;.</p>
+  </div>
+</header>
+
+<div class="layout" id="isi">
+  <nav class="toc" aria-label="Daftar isi">
+    <p>Daftar isi</p>
+    <ul>
+      <li><a href="#mulai">Mulai di sini</a></li>
+      <li><a href="#ikon">Arti ikon</a></li>
+      <li><a href="#kamus">Kamus istilah</a>
+        <ul id="toc-kategori"></ul>
+      </li>
+      <li><a href="#diganti">Istilah yang diganti</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="mulai" class="hide-when-searching" aria-labelledby="mulai-judul">
+      <h2 id="mulai-judul">Mulai di sini</h2>
+      <p class="section-lead">Langkah dasar sesuai peran Anda. Pilih peran:</p>
+      <div class="roles" role="group" aria-label="Peran">
+        <button type="button" data-role="guru" aria-pressed="true">Guru</button>
+        <button type="button" data-role="siswa" aria-pressed="false">Siswa</button>
+        <button type="button" data-role="admin" aria-pressed="false">Admin</button>
+      </div>
+
+      <ol class="steps" data-role="guru">
+        <li><strong>Masuk</strong> dengan ID login (NIP atau email) dan password dari admin. Ganti password di <strong>Akun &gt; Pengaturan</strong>.</li>
+        <li><strong>Buka mapel</strong> dari Dasbor. Mapel baru sudah berisi kerangka jurusan: modul, grup tugas dengan bobot nilai, rubrik, dan predikat. Semuanya boleh diubah.</li>
+        <li><strong>Isi materi lewat Modul.</strong> Di tiap modul, tambahkan halaman, file, tugas, atau kuis sesuai urutan belajar.</li>
+        <li><strong>Buat tugas.</strong> Pilih Grup Tugas (menentukan bobot), Batas Waktu, dan Jenis Pengumpulan. Bila perlu, pasang rubrik.</li>
+        <li><strong>Periksa dengan Lihat sebagai Siswa</strong>, lalu <strong>Terbitkan</strong> mapel dan item yang sudah siap. Yang belum diterbitkan tidak terlihat siswa.</li>
+        <li><strong>Nilai kiriman</strong> di SpeedGrader. Nilai akhir di menu Nilai dihitung otomatis dari bobot grup tugas.</li>
+      </ol>
+
+      <ol class="steps" data-role="siswa" hidden>
+        <li><strong>Masuk</strong> dengan NIS dan password dari sekolah. Ganti password di <strong>Akun &gt; Pengaturan</strong>.</li>
+        <li><strong>Buka mapel</strong> dengan mengeklik kartunya di Dasbor. Mapel yang belum diterbitkan guru belum terlihat.</li>
+        <li><strong>Ikuti Modul</strong> dari atas ke bawah: baca halaman, unduh file, kerjakan tugas dan kuis.</li>
+        <li><strong>Kumpulkan tugas.</strong> Buka tugasnya, baca petunjuk dan rubriknya, lalu kumpulkan sesuai jenisnya: unggah berkas, ketik teks, atau kirim tautan. Pastikan muncul tanda sudah dikumpulkan.</li>
+        <li><strong>Lihat nilai</strong> dan komentar guru di menu <strong>Nilai</strong> pada mapel.</li>
+      </ol>
+
+      <ol class="steps" data-role="admin" hidden>
+        <li><strong>Buat akun</strong> lewat <strong>Admin &gt; Orang</strong> (satu per satu), atau lewat <strong>Impor Data Sekolah</strong> dengan berkas CSV untuk banyak siswa sekaligus. Jangan mencentang &ldquo;pembaruan batch penuh&rdquo;.</li>
+        <li><strong>Buat mapel di sub-akun jurusan</strong> (Admin &gt; Sub-Akun &gt; jurusan &gt; Mapel), supaya mapel otomatis berisi template jurusan itu.</li>
+        <li><strong>Daftarkan guru</strong>: buka mapel, menu Orang, tambahkan ID login guru dengan peran Guru.</li>
+        <li><strong>Daftarkan siswa</strong> dengan NIS dan peran Siswa, atau serahkan langkah ini ke guru pengampu.</li>
+        <li><strong>Siswa lupa password</strong>: Admin &gt; Orang &gt; cari akunnya &gt; Edit, lalu atur password baru.</li>
+      </ol>
+    </section>
+
+    <section id="ikon" class="hide-when-searching" aria-labelledby="ikon-judul">
+      <h2 id="ikon-judul">Arti ikon</h2>
+      <p class="section-lead">Ikon kecil yang sering muncul dan artinya.</p>
+      <table class="icons">
+        <tr>
+          <td><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#03893D"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+          <td><span class="name">Diterbitkan.</span> Item sudah terlihat oleh siswa.</td>
+        </tr>
+        <tr>
+          <td><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#6B7780" stroke-width="2"/><path d="M5.5 5.5 18.5 18.5" stroke="#6B7780" stroke-width="2"/></svg></td>
+          <td><span class="name">Belum diterbitkan.</span> Siswa belum bisa melihatnya. Klik ikonnya untuk menerbitkan.</td>
+        </tr>
+        <tr>
+          <td><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z" fill="none" stroke="#6B7780" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="#6B7780" stroke-width="1.8"/><path d="M4 20 20 4" stroke="#6B7780" stroke-width="1.8"/></svg></td>
+          <td><span class="name">Tersembunyi dari siswa.</span> Di menu mapel: menu ini kosong atau dimatikan, jadi siswa tidak melihatnya.</td>
+        </tr>
+        <tr>
+          <td><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="#2D3B45"/><circle cx="12" cy="12" r="2" fill="#2D3B45"/><circle cx="12" cy="19" r="2" fill="#2D3B45"/></svg></td>
+          <td><span class="name">Pilihan lain.</span> Membuka menu kecil: ubah, salin, pindahkan, hapus, dan lainnya.</td>
+        </tr>
+        <tr>
+          <td><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="#2D3B45"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></g></svg></td>
+          <td><span class="name">Seret.</span> Tahan lalu geser untuk mengubah urutan modul atau item.</td>
+        </tr>
+        <tr>
+          <td><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="#2D3B45" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 6.5 4 4" stroke="#2D3B45" stroke-width="1.8"/></svg></td>
+          <td><span class="name">Edit.</span> Mengubah isi atau pengaturan item.</td>
+        </tr>
+        <tr>
+          <td><span class="demo-help" aria-hidden="true">?</span></td>
+          <td><span class="name">Arti istilah.</span> Arahkan kursor atau klik untuk melihat penjelasan singkat; tautan di dalamnya membuka halaman ini.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="kamus" aria-labelledby="kamus-judul">
+      <h2 id="kamus-judul">Kamus istilah</h2>
+      <p class="section-lead hide-when-searching">Istilah dikelompokkan menurut tempat munculnya. Nama yang dicoret di bagian akhir halaman adalah sebutan lama yang sudah diganti.</p>
+      <p class="count" id="hitung" role="status" aria-live="polite"></p>
+      <div id="daftar"></div>
+      <noscript><p class="empty">Kamus istilah membutuhkan JavaScript. Aktifkan JavaScript di browser lalu muat ulang halaman ini.</p></noscript>
+    </section>
+
+    <section id="diganti" class="hide-when-searching" aria-labelledby="diganti-judul">
+      <h2 id="diganti-judul">Istilah yang diganti</h2>
+      <p class="section-lead">Supaya lebih mudah dipahami, beberapa sebutan bawaan Canvas diganti di LMS ini. Bila menemukan nama lama di video tutorial atau panduan lain, artinya sama.</p>
+      <table class="renamed">
+        <thead><tr><th scope="col">Sebutan lama</th><th scope="col">Sebutan sekarang</th></tr></thead>
+        <tbody id="tabel-diganti"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<footer>Masih bingung? Hubungi admin LMS SMK Negeri 1 Banyudono. &middot; <a href="/">Kembali ke LMS</a></footer>
+
+<script src="/custom/smk-theme.js"></script>
+<script>
+(function () {
+  var data = window.SMK_LMS;
+  var list = document.getElementById("daftar");
+  var count = document.getElementById("hitung");
+  var input = document.getElementById("cari");
+  if (!data) {
+    list.innerHTML = '<p class="empty">Kamus istilah gagal dimuat. Muat ulang halaman ini; bila tetap gagal, hubungi admin.</p>';
+    return;
+  }
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    for (var key in attrs) node.setAttribute(key, attrs[key]);
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  // Kamus, per kategori.
+  var groups = [];
+  var toc = document.getElementById("toc-kategori");
+  data.categories.forEach(function (cat) {
+    var entries = data.glossary.filter(function (e) { return e.cat === cat.id; });
+    entries.sort(function (a, b) { return a.term.localeCompare(b.term, "id"); });
+    var wrap = el("div", { id: "kategori-" + cat.id });
+    wrap.appendChild(el("h3", {}, cat.title));
+    var dl = el("dl", { "class": "entries" });
+    var items = entries.map(function (entry) {
+      var item = el("div", { "class": "entry", id: entry.id });
+      var dt = el("dt");
+      dt.appendChild(el("a", { href: "#" + entry.id }, entry.term));
+      var other = (entry.aka || []).filter(function (name) { return name !== entry.was; });
+      var notes = [];
+      if (entry.was) notes.push("Dulu: " + entry.was);
+      if (other.length) notes.push("Nama lain: " + other.join(", "));
+      if (notes.length) dt.appendChild(el("span", { "class": "was" }, notes.join(". ")));
+      item.appendChild(dt);
+      item.appendChild(el("dd", {}, entry.short));
+      if (entry.more) item.appendChild(el("dd", { "class": "more" }, entry.more));
+      dl.appendChild(item);
+      var names = [entry.term, entry.was || "", (entry.aka || []).join(" ")].join(" ").toLowerCase();
+      return { node: item, names: names, text: (names + " " + entry.short + " " + (entry.more || "")).toLowerCase() };
+    });
+    wrap.appendChild(dl);
+    list.appendChild(wrap);
+    groups.push({ node: wrap, items: items });
+    var li = el("li");
+    li.appendChild(el("a", { href: "#kategori-" + cat.id }, cat.title));
+    toc.appendChild(li);
+  });
+  var empty = el("p", { "class": "empty", hidden: "" }, "");
+  list.appendChild(empty);
+
+  // Tabel istilah yang diganti.
+  var renamed = data.glossary.filter(function (e) { return e.was; });
+  renamed.sort(function (a, b) { return a.was.localeCompare(b.was, "id"); });
+  var tbody = document.getElementById("tabel-diganti");
+  renamed.forEach(function (entry) {
+    var tr = el("tr");
+    tr.appendChild(el("td", {}, entry.was));
+    var td = el("td");
+    td.appendChild(el("a", { href: "#" + entry.id }, entry.term));
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+
+  // Pencarian.
+  function filter() {
+    var q = input.value.trim().toLowerCase();
+    document.body.classList.toggle("searching", q.length > 0);
+    // Istilah yang namanya cocok lebih dulu; isi penjelasan hanya bila tidak ada.
+    var byName = q && groups.some(function (group) {
+      return group.items.some(function (item) { return item.names.indexOf(q) !== -1; });
+    });
+    var field = byName ? "names" : "text";
+    var shown = 0;
+    groups.forEach(function (group) {
+      var any = false;
+      group.items.forEach(function (item) {
+        var hit = !q || item[field].indexOf(q) !== -1;
+        item.node.hidden = !hit;
+        if (hit) { any = true; shown++; }
+      });
+      group.node.hidden = !any;
+    });
+    if (!q) {
+      count.textContent = "";
+    } else if (shown) {
+      count.textContent = shown + " istilah cocok dengan “" + input.value.trim() + "”.";
+    } else {
+      count.textContent = "";
+    }
+    empty.hidden = !(q && !shown);
+    empty.textContent = "Tidak ada istilah yang cocok dengan “" + input.value.trim() + "”. Coba kata lain atau nama bahasa Inggrisnya, atau tanyakan ke admin.";
+  }
+  input.addEventListener("input", filter);
+
+  // Peran di "Mulai di sini".
+  var roleButtons = document.querySelectorAll(".roles button");
+  for (var i = 0; i < roleButtons.length; i++) {
+    roleButtons[i].addEventListener("click", function () {
+      var role = this.getAttribute("data-role");
+      for (var j = 0; j < roleButtons.length; j++) {
+        roleButtons[j].setAttribute("aria-pressed", String(roleButtons[j] === this));
+      }
+      var lists = document.querySelectorAll(".steps");
+      for (var k = 0; k < lists.length; k++) lists[k].hidden = lists[k].getAttribute("data-role") !== role;
+    });
+  }
+
+  // Datang dari ikon "?": tandai istilah yang dituju.
+  function showTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (!target || !target.classList.contains("entry")) return;
+    if (input.value) { input.value = ""; filter(); }
+    target.classList.remove("is-target");
+    void target.offsetWidth;
+    target.classList.add("is-target");
+    target.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", showTarget);
+  showTarget();
+})();
+</script>
+</body>
+</html>

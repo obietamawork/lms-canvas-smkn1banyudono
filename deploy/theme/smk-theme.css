@@ -1,0 +1,205 @@
+/*
+ * LMS SMK Negeri 1 Banyudono - visual refinements on top of the Canvas theme.
+ * Loaded through the account's custom CSS. Colours come from the theme
+ * variables (see seed/theme.rb); this file only changes shape and typography.
+ * The Canvas logo is deliberately left untouched.
+ */
+
+/* Typography: system fonts, so nothing is fetched from outside the school. */
+body,
+input,
+button,
+select,
+textarea,
+.ic-Layout-wrapper {
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Page background: a calm grey, with content on white surfaces. */
+/* Not on the login page, which has its own (themed) background. */
+body:not(.ic-Login-Body) {
+  background-color: #f5f7fa;
+}
+
+body:not(.ic-Login-Body) #content,
+body:not(.ic-Login-Body) .ic-app-main-content {
+  background-color: #ffffff;
+}
+
+/* Dashboard course cards. */
+.ic-DashboardCard {
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.ic-DashboardCard:hover {
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Buttons and form controls. */
+.btn,
+.Button,
+button.btn {
+  border-radius: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+  border-radius: 6px;
+}
+
+/* Tables and list rows: lighter borders, more breathing room. */
+table.ic-Table td,
+table.ic-Table th,
+.ic-Table td,
+.ic-Table th {
+  border-color: #e3e8ef;
+}
+
+/* Login page: welcome line added by smk-theme.js. */
+.smk-login-welcome {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 1.25rem;
+}
+
+.smk-login-guide {
+  display: inline-block;
+  margin: -0.75rem 0 1.25rem;
+  color: #cfe3f7;
+  text-decoration: underline;
+}
+
+.smk-login-guide:hover,
+.smk-login-guide:focus {
+  color: #ffffff;
+}
+
+/* "?" icons next to confusing terms (added by smk-theme.js). */
+.smk-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border: 1px solid #8fa3b8;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1F4E79;
+  font: 700 11px/1 "Segoe UI", system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  vertical-align: 1px;
+  cursor: help;
+  opacity: 0.75;
+}
+
+.smk-help:hover,
+.smk-help:focus,
+.smk-help[aria-expanded="true"] {
+  opacity: 1;
+  border-color: #1F4E79;
+  background: #1F4E79;
+  color: #ffffff;
+}
+
+.smk-help:focus {
+  outline: 2px solid #1B5E9E;
+  outline-offset: 2px;
+}
+
+/* Course and account menu: the icon sits at the right end of the row. */
+#section-tabs li.smk-has-help {
+  position: relative;
+}
+
+#section-tabs li.smk-has-help > a {
+  padding-right: 22px;
+}
+
+/* The "hidden from students" eye icon must stay on the same line. */
+#section-tabs li.smk-has-help > a .nav-icon {
+  width: auto;
+  margin: 0;
+  padding: 0 0 0 4px;
+}
+
+#section-tabs .smk-help--nav {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0;
+  font-size: 10px;
+}
+
+.smk-help-bubble {
+  position: fixed;
+  z-index: 100000;
+  box-sizing: border-box;
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  padding: 12px 14px;
+  border: 1px solid #c9d4e0;
+  border-left: 4px solid #1F4E79;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(20, 38, 61, 0.18);
+  color: #1F2A37;
+  font: 400 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+
+.smk-help-bubble[hidden] {
+  display: none;
+}
+
+.smk-help-bubble p {
+  margin: 0 0 6px;
+}
+
+.smk-help-bubble__term {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.smk-help-bubble__was {
+  color: #5b6b7d;
+  font-size: 12.5px;
+}
+
+.smk-help-bubble__more {
+  display: inline-block;
+  margin-top: 2px;
+  color: #1B5E9E;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ic-DashboardCard {
+    transition: none;
+  }
+  .ic-DashboardCard:hover {
+    transform: none;
+  }
+}

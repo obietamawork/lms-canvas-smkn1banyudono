@@ -1,0 +1,166 @@
+# Production stack for Canvas at SMK Negeri 1 Banyudono.
+#
+# Run every command from this directory so that deploy/.env is picked up:
+#   cd deploy && docker compose up -d
+#
+# This file is the core. deploy/.env adds exactly one of:
+#   docker-compose.local.yml   plain http on this machine
+#   docker-compose.https.yml   public server with automatic https
+name: smk-canvas
+
+x-canvas: &canvas
+  image: ${CANVAS_IMAGE:-smk-canvas:latest}
+  restart: unless-stopped
+  environment: &canvas-env
+    CANVAS_DOMAIN: ${CANVAS_DOMAIN:?set CANVAS_DOMAIN in deploy/.env}
+    CANVAS_SSL: ${CANVAS_SSL:-true}
+    CANVAS_ENCRYPTION_KEY: ${CANVAS_ENCRYPTION_KEY:?run deploy/gen-env.sh}
+    CANVAS_JWT_ENCRYPTION_KEY: ${CANVAS_JWT_ENCRYPTION_KEY:?run deploy/gen-env.sh}
+    CANVAS_SERVICES_SIGNING_SECRET: ${CANVAS_SERVICES_SIGNING_SECRET:?run deploy/gen-env.sh}
+    CANVAS_SERVICES_ENCRYPTION_SECRET: ${CANVAS_SERVICES_ENCRYPTION_SECRET:?run deploy/gen-env.sh}
+    CANVAS_LTI_JWK_PAST_B64: ${CANVAS_LTI_JWK_PAST_B64:?run deploy/gen-env.sh}
+    CANVAS_LTI_JWK_PRESENT_B64: ${CANVAS_LTI_JWK_PRESENT_B64:?run deploy/gen-env.sh}
+    CANVAS_LTI_JWK_FUTURE_B64: ${CANVAS_LTI_JWK_FUTURE_B64:?run deploy/gen-env.sh}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy/gen-env.sh}
+    CANVAS_LOG_LEVEL: ${CANVAS_LOG_LEVEL:-warn}
+    CANVAS_JOB_WORKERS: ${CANVAS_JOB_WORKERS:-2}
+    SMTP_ADDRESS: ${SMTP_ADDRESS:-mailpit}
+    SMTP_PORT: ${SMTP_PORT:-1025}
+    SMTP_USERNAME: ${SMTP_USERNAME:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    SMTP_FROM: ${SMTP_FROM:-}
+  volumes:
+    - canvas_files:/usr/src/app/tmp/files
+    - canvas_log:/usr/src/app/log
+    # Theme files are written by a background job and served by the web
+    # container, so both must see the same directory.
+    - brandable_css:/usr/src/app/public/dist/brandable_css
+    # Seed and verification scripts (see seed.sh).
+    - ./seed:/seed:ro
+    # School data read by the seeds (data/akun.csv); kept out of git.
+    - ./data:/data:ro
+
+services:
+  # Copies the stylesheets compiled into the image over the shared volume, so
+  # a rebuilt image is never shadowed by an older volume.
+  init:
+    <<: *canvas
+    restart: "no"
+    user: root
+    command:
+      - bash
+      - -c
+      - cp -a /usr/src/app/public/dist/brandable_css/. /shared_css/ && chown docker:docker /shared_css
+    volumes:
+      - brandable_css:/shared_css
+
+  web:
+    <<: *canvas
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *canvas-env
+      # nginx listens on one port inside the container; no http->https
+      # redirect server (the https proxy in front does that).
+      CG_HTTPS_PORT: ${CANVAS_LISTEN_PORT:-80}
+      CG_HTTP_PORT: ""
+      APP_DOMAIN: localhost
+      PASSENGER_MIN_INSTANCES: ${PASSENGER_MIN_INSTANCES:-2}
+      PASSENGER_MAX_POOL_SIZE: ${PASSENGER_MAX_POOL_SIZE:-3}
+      PASSENGER_STARTUP_TIMEOUT: 300
+      NGINX_MAX_UPLOAD_SIZE: ${CANVAS_MAX_UPLOAD_SIZE:-2g}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost:$${CG_HTTPS_PORT}/health_check"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 5m
+
+  jobs:
+    <<: *canvas
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Rewrites the theme files first: their names change whenever a new image
+    # changes the default theme variables.
+    command:
+      - bash
+      - -c
+      - bundle exec rake brand_configs:write || echo "brand_configs:write failed (expected before the database is set up)"; exec bundle exec script/delayed_job run
+
+  # Backend for the rich content editor: file/image uploads and the
+  # course links/files side panels.
+  rce-api:
+    image: instructure/canvas-rce-api
+    restart: unless-stopped
+    init: true
+    environment:
+      ECOSYSTEM_SECRET: ${CANVAS_SERVICES_SIGNING_SECRET:?run deploy/gen-env.sh}
+      ECOSYSTEM_KEY: ${CANVAS_SERVICES_ENCRYPTION_SECRET:?run deploy/gen-env.sh}
+      CIPHER_PASSWORD: ${RCE_CIPHER_PASSWORD:?run deploy/gen-env.sh}
+      PASSENGER_MIN_INSTANCES: 1
+      PASSENGER_MAX_POOL_SIZE: 2
+      STATSD_HOST: 127.0.0.1
+      STATSD_PORT: 8125
+
+  postgres:
+    image: pgvector/pgvector:pg14
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy/gen-env.sh}
+      POSTGRES_DB: canvas_production
+    command:
+      - postgres
+      - -c
+      - max_locks_per_transaction=640
+      - -c
+      - max_stack_depth=5MB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - shared_buffers=${POSTGRES_SHARED_BUFFERS:-512MB}
+      - -c
+      - effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-1GB}
+      - -c
+      - work_mem=16MB
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d canvas_production"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Cache only: nothing here needs to survive a restart.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no --maxmemory ${REDIS_MAXMEMORY:-256mb} --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Catches outgoing mail until real SMTP settings are put in deploy/.env.
+  # Inbox: http://localhost:8025 on the machine running the stack.
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  pg_data: {}
+  canvas_files: {}
+  canvas_log: {}
+  brandable_css: {}

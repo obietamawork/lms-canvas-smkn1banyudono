@@ -1,0 +1,10 @@
+# Canvas reads its service-to-service secrets from "vault". With no vault
+# server configured it falls back to this file. These two secrets sign and
+# encrypt the token the rich content editor sends to the rce-api container,
+# which holds the same pair (ECOSYSTEM_SECRET / ECOSYSTEM_KEY).
+production:
+  'app-canvas/data/secrets':
+    data:
+      canvas_security:
+        signing_secret: <%= ENV.fetch("CANVAS_SERVICES_SIGNING_SECRET").to_json %>
+        encryption_secret: <%= ENV.fetch("CANVAS_SERVICES_ENCRYPTION_SECRET").to_json %>

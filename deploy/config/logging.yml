@@ -1,0 +1,5 @@
+# The Rails log file is never rotated, so it stays at "warn" unless you are
+# debugging. Requests are still visible in `docker compose logs web`.
+production:
+  logger: rails
+  log_level: <%= ENV.fetch("CANVAS_LOG_LEVEL", "warn") %>

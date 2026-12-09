@@ -1,0 +1,5 @@
+.env
+backup/
+# Student roster and passwords: personal data, never in git (see README).
+data/*
+!data/akun.contoh.csv

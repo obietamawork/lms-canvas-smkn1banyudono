@@ -1,0 +1,8 @@
+production:
+  encryption_key: <%= ENV.fetch("CANVAS_ENCRYPTION_KEY").to_json %>
+  jwt_encryption_keys:
+    - <%= ENV.fetch("CANVAS_JWT_ENCRYPTION_KEY").to_json %>
+  # This site's own address. With Instructure's (the upstream default) every
+  # page embeds a hidden frame from canvas.instructure.com, which never loads
+  # on a laptop and leaks each page view to Instructure on a server.
+  lti_iss: <%= "#{ENV.fetch("CANVAS_SSL", "true") == "false" ? "http" : "https"}://#{ENV.fetch("CANVAS_DOMAIN")}".to_json %>

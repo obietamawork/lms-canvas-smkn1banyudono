@@ -1,0 +1,23 @@
+# Stands in for a consul cluster (see config/dynamic_settings.yml.example).
+<% require "base64" %>
+production:
+  config:
+    canvas:
+      rich-content-service:
+        # The web container's nginx proxies /rce-api/ to the rce-api container.
+        app-host: <%= "#{ENV["CANVAS_SSL"] == "false" ? "http" : "https"}://#{ENV.fetch("CANVAS_DOMAIN")}/rce-api".to_json %>
+  store:
+    canvas:
+      lti-keys:
+        jwk-past.json: <%= Base64.strict_decode64(ENV.fetch("CANVAS_LTI_JWK_PAST_B64")).to_json %>
+        jwk-present.json: <%= Base64.strict_decode64(ENV.fetch("CANVAS_LTI_JWK_PRESENT_B64")).to_json %>
+        jwk-future.json: <%= Base64.strict_decode64(ENV.fetch("CANVAS_LTI_JWK_FUTURE_B64")).to_json %>
+  private:
+    canvas:
+      auditors.yml: |
+        write_paths:
+          - active_record
+        read_path: active_record
+      datadog_apm.yml: |
+        sample_rate: 0.0
+        host_sample_rate: 0.0

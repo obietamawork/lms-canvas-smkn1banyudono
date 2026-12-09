@@ -1,0 +1,14 @@
+# Defaults deliver to the bundled mailpit container (a mail catcher).
+# Set the SMTP_* variables in deploy/.env to send real mail.
+production:
+  address: <%= ENV.fetch("SMTP_ADDRESS", "mailpit").to_json %>
+  port: <%= ENV.fetch("SMTP_PORT", "1025").to_i %>
+<% unless ENV["SMTP_USERNAME"].to_s.empty? %>
+  user_name: <%= ENV["SMTP_USERNAME"].to_json %>
+  password: <%= ENV["SMTP_PASSWORD"].to_s.to_json %>
+  authentication: <%= ENV.fetch("SMTP_AUTHENTICATION", "plain").to_json %>
+  enable_starttls_auto: true
+<% end %>
+  domain: <%= ENV.fetch("CANVAS_DOMAIN").split(":").first.to_json %>
+  outgoing_address: <%= ENV.fetch("SMTP_FROM", "lms@#{ENV.fetch("CANVAS_DOMAIN").split(":").first}").to_json %>
+  default_name: <%= ENV.fetch("SMTP_FROM_NAME", "LMS SMK Negeri 1 Banyudono").to_json %>

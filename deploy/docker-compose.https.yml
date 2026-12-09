@@ -1,0 +1,29 @@
+# Public server: Caddy terminates https (certificate from Let's Encrypt,
+# renewed automatically) and forwards to the web container.
+# Needs ports 80 and 443 open and a DNS record for CANVAS_HOST pointing here.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    environment:
+      CANVAS_HOST: ${CANVAS_HOST:?set CANVAS_HOST in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        # Lets the rce-api container reach Canvas by its public name without
+        # leaving the server.
+        aliases:
+          - ${CANVAS_HOST:?set CANVAS_HOST in deploy/.env}
+
+volumes:
+  caddy_data: {}
+  caddy_config: {}

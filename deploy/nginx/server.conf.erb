@@ -1,0 +1,31 @@
+# Included inside the server block of the Passenger image's nginx.conf.
+
+# Everything under /dist carries a content hash in its name, so browsers may
+# keep it for a year without asking again (Canvas' own CDN upload uses the
+# same policy).
+location ^~ /dist/ {
+    gzip_static on;
+    access_log off;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+}
+
+# School theme and guide (deploy/theme/). These names carry no content hash,
+# so browsers must check back for a newer copy; unchanged files cost a 304.
+location ^~ /custom/ {
+    add_header Cache-Control "no-cache";
+    try_files $uri =404;
+}
+
+# The rich content editor talks to the rce-api container through the same
+# origin as Canvas itself, so no second hostname or certificate is needed.
+location ^~ /rce-api/ {
+    resolver 127.0.0.11 valid=30s;
+    set $rce_upstream http://<%= ENV.fetch("RCE_API_HOST", "rce-api") %>:80;
+    rewrite ^/rce-api/(.*)$ /$1 break;
+    proxy_pass $rce_upstream;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+    client_max_body_size <%= ENV.fetch("NGINX_MAX_UPLOAD_SIZE", "10m") %>;
+}
