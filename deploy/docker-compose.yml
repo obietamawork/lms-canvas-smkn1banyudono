@@ -37,8 +37,6 @@ x-canvas: &canvas
     - brandable_css:/usr/src/app/public/dist/brandable_css
     # Seed and verification scripts (see seed.sh).
     - ./seed:/seed:ro
-    # School data read by the seeds (data/akun.csv); kept out of git.
-    - ./data:/data:ro
 
 services:
   # Copies the stylesheets compiled into the image over the shared volume, so

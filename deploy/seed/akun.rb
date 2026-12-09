@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# School accounts from deploy/data/akun.csv (mounted at /data): the admin,
-# teachers and students, plus one course for user testing, built from the
+# School accounts from deploy/data/akun.csv (seed.sh passes it on stdin): the
+# admin, teachers and students, plus one course for user testing, built from the
 # general template with a few activities to try. Run `python akun.py` first:
 # it gives every row a password.
 #
@@ -12,7 +12,6 @@
 
 require "csv"
 
-CSV_FILE = "/data/akun.csv"
 COURSE_CODE = "UJI-LMS"
 COURSE_NAME = "Uji Coba LMS"
 
@@ -22,8 +21,8 @@ def display_name(name)
   (name == name.upcase) ? name.split.map(&:capitalize).join(" ") : name
 end
 
-abort "#{CSV_FILE} tidak ada: salin deploy/data/akun.csv ke server dulu" unless File.exist?(CSV_FILE)
-text = File.read(CSV_FILE, encoding: "bom|utf-8")
+text = $stdin.read.force_encoding(Encoding::UTF_8).delete_prefix("﻿")
+abort "data/akun.csv tidak ada atau kosong: salin ke server dulu" if text.strip.empty?
 first = text.lines.first.to_s
 rows = CSV.parse(text, headers: true, col_sep: (first.count(";") > first.count(",")) ? ";" : ",").map do |r|
   r.to_h.transform_values { |v| v.to_s.strip }

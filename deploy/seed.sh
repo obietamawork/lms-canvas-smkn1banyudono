@@ -22,6 +22,12 @@ case "$action" in
   *) echo "usage: seed.sh <name> apply|verify" >&2; exit 2 ;;
 esac
 
-docker compose run --rm --no-deps -T web bundle exec rails runner "$file" 2>&1 |
+# School data for a script, data/<name>.csv (e.g. data/akun.csv), reaches it
+# on stdin. The host reads the file, so it can stay private to its owner
+# (mode 600) and is never mounted into the long-running containers.
+input=/dev/null
+[ -f "data/${name}.csv" ] && input="data/${name}.csv"
+
+docker compose run --rm --no-deps -T web bundle exec rails runner "$file" < "$input" 2>&1 |
   grep -vE '^ (Volume|Container) |warning: key|DEPRECATION WARNING'
 exit "${PIPESTATUS[0]}"

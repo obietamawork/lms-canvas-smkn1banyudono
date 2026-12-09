@@ -3,14 +3,14 @@
 require "csv"
 require "/seed/check"
 
-CSV_FILE = "/data/akun.csv"
 COURSE_CODE = "UJI-LMS"
 
-unless File.exist?(CSV_FILE)
-  Check.that("berkas #{CSV_FILE} ada", false)
+# seed.sh passes deploy/data/akun.csv on stdin.
+text = $stdin.read.force_encoding(Encoding::UTF_8).delete_prefix("﻿")
+if text.strip.empty?
+  Check.that("berkas data/akun.csv ada", false)
   Check.finish
 end
-text = File.read(CSV_FILE, encoding: "bom|utf-8")
 first = text.lines.first.to_s
 rows = CSV.parse(text, headers: true, col_sep: (first.count(";") > first.count(",")) ? ";" : ",").map do |r|
   r.to_h.transform_values { |v| v.to_s.strip }
